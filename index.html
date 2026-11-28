@@ -1,46 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10172b">
+    <meta name="description" content="Погода в Москве с аниме-настроением">
     <link rel="stylesheet" href="normalize.css">
     <link rel="stylesheet" href="style.css">
-    <title>Weather</title>
+    <title>Anime Weather — погода в Москве</title>
 </head>
 <body>
-    <footer>
-        <div class="logo-container">
-          <div><img src="img/logo.svg" alt="Logo"></div>
-          <div class="logoss">Anime Weather</div>
-        </div>
-      </footer>
-      <main>
-        <div class="two">
-            <div class="main-container">
-                <div class="first-container chet">
-                    <div class="day1">Как одеться?</div>
-                    <div class="weatherday anime"></div>
-                </div>
-                <div class="sub-container nechet">
-                    <div class="day">Температура</div>
-                    <div class="weatherday celsie"></div>
-                </div>
-                <div class="sub-container chet">
-                    <div class="day">Ощущения</div>
-                    <div class="weatherday realcelsie"></div>
-                </div>
-                <div class="sub-container nechet">
-                    <div class="day">Ветер</div>
-                    <div class="weatherday wind"></div>
-                </div>
-                <div class="sub-container last-cont chet">
-                    <div class="day">Осадки</div>
-                    <div class="weatherday iconWeather"></div>
-                </div>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="." aria-label="Anime Weather, на главную">
+                <span class="brand-mark"><img src="img/logo.svg" alt=""></span>
+                <span class="brand-name">Anime Weather</span>
+            </a>
+            <div class="header-meta">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Сейчас в городе</span>
             </div>
-      </div>
-    </main>
+        </header>
+
+        <main class="weather-layout">
+            <section class="intro" aria-labelledby="page-title">
+                <p class="eyebrow">Городской прогноз</p>
+                <h1 id="page-title">Погода,<br><em>как в сцене.</em></h1>
+                <p class="intro-copy">Собрали московское небо в одном кадре — с температурой, ощущениями и подходящим настроением.</p>
+                <div class="location-chip">
+                    <span class="pin" aria-hidden="true">⌖</span>
+                    <span>Москва, Россия</span>
+                </div>
+            </section>
+
+            <section class="weather-stage" aria-label="Текущая погода">
+                <div class="stage-glow" aria-hidden="true"></div>
+                <div class="stage-topline">
+                    <span id="weather-state">Загрузка прогноза</span>
+                    <span id="updated-at">—</span>
+                </div>
+                <div class="anime-scene anime" role="img" aria-label="Аниме-иллюстрация, соответствующая погоде"></div>
+                <div class="scene-caption">
+                    <span class="caption-line"></span>
+                    <span id="scene-caption-text">Подбираем образ дня</span>
+                </div>
+            </section>
+
+            <section class="stats-panel" aria-label="Детали прогноза">
+                <div class="stat stat-primary">
+                    <span class="stat-label">Температура</span>
+                    <strong class="stat-value celsie" aria-live="polite">—</strong>
+                    <span class="stat-note">на улице сейчас</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Ощущается</span>
+                    <strong class="stat-value realcelsie" aria-live="polite">—</strong>
+                    <span class="stat-note">по ощущениям</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Ветер</span>
+                    <strong class="stat-value wind-speed" aria-live="polite">—</strong>
+                    <span class="stat-note wind-direction">скорость ветра</span>
+                </div>
+                <div class="stat precipitation-stat">
+                    <span class="stat-label">Небо</span>
+                    <span class="weather-icon iconWeather" role="img" aria-label="Иконка текущей погоды"></span>
+                    <span class="stat-note precipitation-label">проверяем</span>
+                </div>
+            </section>
+            <section class="forecast-section" aria-labelledby="forecast-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Следующие главы</p>
+                        <h2 id="forecast-title">Прогноз на дни</h2>
+                    </div>
+                    <span class="forecast-source">5 дней · каждые 3 часа</span>
+                </div>
+                <div class="daily-forecast" id="daily-forecast" aria-live="polite">
+                    <div class="forecast-loading">Загружаем будущие сцены…</div>
+                </div>
+            </section>
+
+            <section class="hourly-section" aria-labelledby="hourly-title">
+                <div class="section-heading compact-heading">
+                    <div>
+                        <p class="eyebrow">Сегодня</p>
+                        <h2 id="hourly-title">Почасовой ритм</h2>
+                    </div>
+                    <span class="forecast-source" id="hourly-date">—</span>
+                </div>
+                <div class="hourly-track" id="hourly-forecast" aria-live="polite">
+                    <div class="forecast-loading">Сверяем часы…</div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <span>Надень настроение по погоде</span>
+            <span class="footer-mark">01 / 01</span>
+        </footer>
+    </div>
+    <script type="module" src="script.js"></script>
 </body>
-<script type="module" src="script.js"></script>
 </html>
