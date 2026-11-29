@@ -1,5 +1,3 @@
-# Аниме погода
-Погода с запросом по API, аниме картинка меняется в зависимости от того, сколько градусов и есть ли дождь.
-Не сильно работал по верстке, нет адаптива, но объектов мало и при желании сделать адаптив реализовать его легко.
-Картинки взяты с интернета без редактирования.
+# custom anime clock
+Interactive RGB clock application with a customizable visual interface.
 https://8soulkeeper8.github.io/animeWeather/
